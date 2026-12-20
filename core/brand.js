@@ -1,0 +1,1 @@
+export const accent="#08706b",description="Track restaurant orders, select a nearby courier and follow the handoff.",metrics=[{"name":"Orders","path":"orders.orders"},{"name":"Drivers","path":"dispatch.drivers"},{"name":"Trips","path":"dispatch.trips"}]
