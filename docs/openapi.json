@@ -96,7 +96,7 @@
         "tags": [
           "dispatch"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -260,7 +260,7 @@
         "tags": [
           "kitchen"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -325,7 +325,7 @@
         "tags": [
           "kitchen"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -390,7 +390,7 @@
         "tags": [
           "dispatch"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -462,7 +462,7 @@
         "tags": [
           "dispatch"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -527,7 +527,7 @@
         "tags": [
           "dispatch"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",
@@ -736,7 +736,7 @@
         "tags": [
           "dispatch"
         ],
-        "x-minimum-role": "operator",
+        "x-minimum-role": "admin",
         "parameters": [
           {
             "in": "header",

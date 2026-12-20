@@ -68,16 +68,16 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:4170/v1/dispatch/locate' -
 
 | Action | POST route | Minimum role | Input fields |
 |---|---|---|---|
-| Update driver position | `/v1/dispatch/locate` | operator | driver, x, y, sequence |
+| Update driver position | `/v1/dispatch/locate` | admin | driver, x, y, sequence |
 | Order meal | `/v1/orders/place` | operator | restaurant, meal |
-| Accept order | `/v1/kitchen/accept` | operator | id |
-| Meal ready | `/v1/kitchen/ready` | operator | id |
-| Claim delivery | `/v1/dispatch/take` | operator | id, driver |
-| Pick up meal | `/v1/dispatch/pickup` | operator | id |
-| Complete trip | `/v1/dispatch/deliver` | operator | id |
+| Accept order | `/v1/kitchen/accept` | admin | id |
+| Meal ready | `/v1/kitchen/ready` | admin | id |
+| Claim delivery | `/v1/dispatch/take` | admin | id, driver |
+| Pick up meal | `/v1/dispatch/pickup` | admin | id |
+| Complete trip | `/v1/dispatch/deliver` | admin | id |
 | Cancel pending order | `/v1/orders/cancel` | operator | id |
 | Reassign before pickup | `/v1/dispatch/reassign` | admin | id, driver, reason |
-| Record route samples | `/v1/dispatch/route` | operator | driver, sequence, points |
+| Record route samples | `/v1/dispatch/route` | admin | driver, sequence, points |
 
 Use string values for all fields. Select one value from each enum. The [contract](docs/openapi.json) gives accepted options. Additional ownership and state checks apply. A successful write can precede related records in other services. Inspect [operations](docs/OPERATIONS.md) for status codes and recovery.
 
@@ -89,7 +89,7 @@ An unconfigured local run gives a demo administrator access to fixtures. Protect
 - **Operator** can execute the business actions listed above subject to ownership.
 - **Admin** can inspect the workspace, access metrics and perform privileged actions. Domain checks such as separate reviewers still apply.
 
-Only the creator or admin cancels pending orders. Kitchen jobs and dispatch operations are shared staff resources. Only admins can override an assignment. Driver identifiers are simulation inputs.
+Only the creator or admin cancels pending orders. Kitchen and dispatch commands and records require an administrator. Only admins can override an assignment. Driver identifiers are simulation inputs.
 
 Protected requests use Authorization with a bearer token. The server checks a configured digest, workspace, activation, expiry and revocation. Replace or revoke the entry and restart for rotation. The local tab keeps access only in memory. Each deployment serves a single workspace. Separate organizations need separate databases and deployment boundaries.
 

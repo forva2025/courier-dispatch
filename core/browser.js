@@ -83,7 +83,17 @@ await withDemo(async url=>{
    const {data}=await call('Page.captureScreenshot',{format:'png',fromSurface:true})
    const bytes=Buffer.from(data,'base64')
    assert.ok(bytes.length>10000)
-   writeFileSync(resolve('docs/screenshots/'+name+'.png'),bytes)
+   const file=resolve('docs/screenshots/'+name+'.png')
+   // A Windows file handle can briefly prevent overwriting a previous capture.
+   for(let attempt=0;;attempt++){
+    try{writeFileSync(file,bytes);break}
+    catch(error){
+     if(process.platform!=='win32'||attempt>=4||error.syscall!=='open'||
+        !['UNKNOWN','EBUSY','EPERM'].includes(error.code))throw error
+     await pause(200*(attempt+1))
+    }
+   }
+   assert.ok(readFileSync(file).equals(bytes),'Screenshot did not persist')
   }
   console.log('PASS browser',app.title,'desktop + mobile')
  }finally{

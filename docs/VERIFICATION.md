@@ -1,57 +1,52 @@
 # Local verification · Courier dispatch
 
-Windows, Node.js 26.15.1, npm 11.21.3, React 19.3.1, PGlite 0.6.3 and installed Google Chrome. Commands ran from this repository with synthetic local data. No managed or standalone PostgreSQL server was used. These are captured summaries of successful runs, with trace IDs and incidental output omitted.
-
-The route view was retested with recorded samples.
+Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
 
-Exit 0 · 2026-12-20T08:47:51.218Z
+Exit 0 · 2026-12-20T09:16:01.818Z
 
-    Done in 307ms
+    Done in 58ms
 
 ## npm.cmd test
 
-Exit 0 · 2026-12-20T08:48:10.850Z
+Exit 0 · 2026-12-20T09:16:10.959Z
 
-    ✔ exclusive assignment and pickup guard (13.7304ms)
-    ✔ cancellation wins pending approval and GPS cannot regress (0.9375ms)
-    ✔ reassignment releases original driver and rejects stale route (1.3265ms)
-    ✔ workers require IPC and relay routes are private (1209.0795ms)
-    ✔ external database settings cannot start a demo (1.5912ms)
-    ✔ service connection scopes reject shared databases (8.9092ms)
-    ✔ command limits reset and isolate principals (0.7073ms)
-    ✔ courier-dispatch contract maps public commands to actual handlers (12.8213ms)
-    ✔ migrate legacy rows once, preserve history and enforce balance constraints (8128.0996ms)
-    ✔ malformed event and changed rows roll back together (5059.7262ms)
-    ✔ token expiry, audience, revocation and private child environment (12.8473ms)
-    ✔ runtime runs no DDL and refuses a different workspace binding (6631.0666ms)
-    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (11575.6782ms)
-    ✔ React dashboard courier-dispatch (953.4843ms)
-    ℹ tests 14
+    ✔ exclusive assignment and pickup guard (3.985ms)
+    ✔ cancellation wins pending approval and GPS cannot regress (0.3065ms)
+    ✔ reassignment releases original driver and rejects stale route (0.4429ms)
+    ✔ workers require IPC and relay routes are private (78.0533ms)
+    ✔ external database settings cannot start a demo (0.6958ms)
+    ✔ service connection scopes reject shared databases (2.359ms)
+    ✔ command limits reset and isolate principals (0.1584ms)
+    ✔ courier-dispatch contract maps public commands to actual handlers (2.5076ms)
+    ✔ migrate legacy rows once, preserve history and enforce balance constraints (1533.6846ms)
+    ✔ malformed event and changed rows roll back together (1095.4208ms)
+    ✔ stable key survives changed business state but not a different payload or caller (1604.0687ms)
+    ✔ each protected retry authenticates again including revocation (2.6167ms)
+    ✔ absent users, unknown routes, mismatched workspaces and fake relay sources fail closed (0.2709ms)
+    ✔ token expiry, audience, revocation and private child environment (2.5017ms)
+    ✔ runtime runs no DDL and refuses a different workspace binding (1527.6656ms)
+    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (1561.5602ms)
+    ✔ React dashboard courier-dispatch (72.4445ms)
+    ℹ tests 17
     ℹ suites 0
-    ℹ pass 14
+    ℹ pass 17
     ℹ fail 0
     ℹ cancelled 0
     ℹ skipped 0
     ℹ todo 0
-    ℹ duration_ms 44861.9073
-
-## npm.cmd run test:protected
-
-Exit 0 · 2026-12-20T08:48:29.806Z
-
-    PASS courier_dispatch 8 concurrent requests, scope, role, conflict, ownership and private operation
+    ℹ duration_ms 8544.2729
 
 ## npm.cmd run smoke
 
-Exit 0 · 2026-12-20T08:51:37.445Z
+Exit 0 · 2026-12-20T09:16:24.649Z
 
     PASS Delivery dispatch route
 
 ## npm.cmd run test:browser
 
-Exit 0 · 2026-12-20T08:48:29.201Z
+Exit 0 · 2026-12-20T09:16:42.695Z
 
     UI locate Saved
     UI place Saved
@@ -67,4 +62,6 @@ Exit 0 · 2026-12-20T08:48:29.201Z
 - dashboard.png · 52328 bytes · SHA-256 b4af51b8e04c51313d46aadfaa9441440be88cb8df85aa4e19dfbd7f70d63927
 - mobile.png · 38208 bytes · SHA-256 78e635725ad5557033ea915938827a6c790636c49b5a6cdc4bf9f21c44131ea1
 
-The browser test used a fresh profile at two viewport sizes, submitted sample commands, checked API state and reloaded the page before capture. It does not cover all paths, assistive devices or physical mobile browsers. External database permissions, backups, TLS, crash recovery and public hosting remain unverified.
+The browser workflow checked saved state after reloading and horizontal overflow at 1440 × 1120 and 412 × 915. It covers selected actions in desktop Chrome with two viewport sizes.
+
+An earlier browser run exited 1 at 2026-12-20T09:14:42.844Z after Windows returned UNKNOWN opening dashboard.png for writing. The browser harness now retries transient open errors up to four times and checks saved bytes. All four commands above were repeated after this change.
